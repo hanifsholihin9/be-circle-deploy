@@ -28,34 +28,3 @@ app.use("/api/v1/like", likeRouter);
 app.use("/api/v1/follows", followsRouter);
 
 app.use(errorMiddleware);
-
-import http from "http";
-import { Server } from "socket.io";
-const httpServer = http.createServer(app);
-
-let io;
-
-io = new Server(httpServer, {
-  cors: {
-    origin: ["http://localhost:5173", "http://localhost:3001"],
-    credentials: true,
-  },
-});
-
-io.on("connection", (socket) => {
-  socket.on("chat message", (msg) => {
-    console.log("message: " + msg);
-  });
-});
-
-export const getio = () => {
-  if (!io) {
-    throw new Error("tidak ada web socke io");
-  }
-  return io;
-};
-
-httpServer.listen(3000, () => {
-  console.log("Server is running on port 3000");
-  console.log("Socket.IO is running on port 3000");
-});
